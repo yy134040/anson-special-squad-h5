@@ -1,15 +1,20 @@
 <!DOCTYPE html>
-<!-- 自包含单文件：全部图片/音频/题库/代码均已内嵌，零外部引用，可离线打开。
+<!-- 自包含单文件：全部图片/音频/题库/代码均已内嵌，可离线打开。
+     部署时与 sw.js、manifest.webmanifest、icon-*.png 一起放站点根目录，
+     联网打开一次后整包缓存到设备，断网也能从桌面图标进入。
      源文件改动后运行打包脚本 build-single-file.py 重新生成本文件。 -->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="安安特种小队">
 <meta name="theme-color" content="#0b1622">
 <title>安安特种小队 · 学习行动 H5</title>
-<link rel="apple-touch-icon" data-icon>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="icon" data-icon>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -5526,6 +5531,47 @@ $('#btnRotateOk').addEventListener('click',()=>{window.__rotateDismissed=true;fi
     startTop:()=>startMission(),
     econ:{capacity,usedSlots,invEntries,gainCoins,gainXP,addItem,marketItems}};
 })();
+})();
+</script>
+<script>
+/* PWA 离线缓存：联网打开一次后整包缓存到设备，断网也能进；
+   联网时后台校验新版，下次打开生效，存档不受影响。
+   本地文件（file://）或不支持 Service Worker 的环境静默跳过。 */
+(function(){
+  if(!('serviceWorker' in navigator)||location.protocol==='file:')return;
+  function toast(msg){
+    var d=document.createElement('div');
+    d.textContent=msg;
+    d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);'+
+      'bottom:max(22px,env(safe-area-inset-bottom,0px));z-index:99999;'+
+      'background:rgba(10,24,18,.94);color:#7dffb8;border:1px solid rgba(31,224,138,.65);'+
+      'padding:11px 22px;font-size:15px;font-weight:800;letter-spacing:1px;'+
+      'border-radius:10px;pointer-events:none;white-space:nowrap;'+
+      'box-shadow:0 10px 34px rgba(0,0,0,.55);font-family:inherit';
+    document.body.appendChild(d);
+    setTimeout(function(){d.remove();},4200);
+  }
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js',{scope:'./'}).then(function(reg){
+      function check(){reg.update().catch(function(){});}
+      document.addEventListener('visibilitychange',function(){
+        if(!document.hidden)check();
+      });
+      window.addEventListener('online',check);
+      reg.addEventListener('updatefound',function(){
+        var nw=reg.installing;
+        if(!nw)return;
+        nw.addEventListener('statechange',function(){
+          if(nw.state!=='installed')return;
+          if(navigator.serviceWorker.controller){
+            toast('新版已下载好，下次打开就是新版，存档不受影响');
+          }else{
+            toast('离线缓存已就绪：没网也能从桌面图标进入');
+          }
+        });
+      });
+    }).catch(function(){});
+  });
 })();
 </script>
 </body>
