@@ -702,6 +702,101 @@ button:disabled{opacity:.45;cursor:default}
 .renameInput:focus{border-color:#1fe08a;box-shadow:0 0 0 3px rgba(31,224,138,.25)}
 .renameRow .ghostbtn{flex:none}
 
+/* ===== iPad 主屏幕全屏安全区：状态栏/Home条避让（fit() 读取并缩放舞台）===== */
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+#wrap{box-sizing:border-box}
+
+/* ===== 炫彩虹金 7级（Apple 收藏系列）：流光渐变边框/标签 ===== */
+@keyframes prismFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.prismTag{background:linear-gradient(100deg,#ffcf5e,#ff8a3a,#ff4fa3,#7d4dff,#22d3ee,#2ee6a8,#ffcf5e)!important;
+  background-size:220% 100%!important;animation:prismFlow 3.2s linear infinite;color:#2a1c00!important}
+.prismText{background:linear-gradient(100deg,#ffcf5e,#ff8a3a,#ff4fa3,#7d9bff,#2ee6a8,#ffcf5e);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:prismFlow 3.2s linear infinite;font-weight:900}
+.prismCell,.prismCard{border-color:rgba(255,207,94,.75)!important;
+  box-shadow:0 0 0 1px rgba(255,138,58,.35),0 0 18px rgba(255,79,163,.28),inset 0 0 22px rgba(255,207,94,.10)}
+.prismCell:before,.prismCard:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;z-index:3;
+  background:linear-gradient(100deg,#ffcf5e,#ff8a3a,#ff4fa3,#7d4dff,#22d3ee,#2ee6a8,#ffcf5e);
+  background-size:220% 100%;animation:prismFlow 2.6s linear infinite}
+.prismBox{border-color:rgba(255,207,94,.8)!important;box-shadow:0 0 16px rgba(255,138,58,.35),inset 0 0 18px rgba(255,207,94,.12)}
+.prismRow{border-color:rgba(255,207,94,.6)!important;background:linear-gradient(100deg,rgba(255,207,94,.10),rgba(255,79,163,.08),rgba(34,211,238,.08))}
+.apShowBtn{background:linear-gradient(100deg,#8a5a08,#b3540e,#8a2a5e)!important;border-color:#ffcf5e!important;color:#fff3d6!important}
+
+/* Apple 矢量图在各处的尺寸 */
+.appleArt{display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.apCellArt{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);width:88%;height:58%;
+  display:flex;align-items:center;justify-content:center;pointer-events:none}
+.apCellArt .appleArt{max-width:100%;max-height:100%;width:auto;height:100%}
+.apCardBtn{display:block;width:100%;height:84px;margin:6px auto 2px;padding:0;background:none}
+.apCardBtn .appleArt{height:84px;width:100%}
+.apDetailBtn{display:block;width:100%;height:100%;padding:4px;background:none}
+.apDetailBtn .appleArt{width:100%;height:100%}
+.apGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.apGridCard{position:relative;background:rgba(24,38,52,.9);border:1px solid rgba(255,207,94,.55);
+  padding:10px 8px 8px;text-align:center;color:#eef4f8;overflow:hidden}
+.apGridCard:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(100deg,#ffcf5e,#ff4fa3,#22d3ee,#ffcf5e);background-size:220% 100%;animation:prismFlow 2.6s linear infinite}
+.apGridCard .appleArt{height:86px;width:100%;margin:2px auto 6px}
+.apGridCard b{display:block;font-size:13.5px;line-height:1.3}
+.apGridCard span{display:block;font-size:12px;color:#ffd75e;font-weight:800;margin-top:3px}
+.apGridCard:not(.got) .appleArt{filter:grayscale(.55) brightness(.75) drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+
+/* ===== Apple 放大展示：全屏旋转流光 ===== */
+.appleShow{position:absolute;inset:0;z-index:130;overflow:hidden;
+  background:radial-gradient(90% 80% at 50% 38%,#1d2c44 0%,#0a1420 55%,#04090f 100%)}
+.apGlow{position:absolute;left:50%;top:44%;width:720px;height:720px;transform:translate(-50%,-50%);
+  border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 0deg,rgba(255,207,94,.20),rgba(255,79,163,.14),rgba(34,211,238,.16),rgba(46,230,168,.12),rgba(255,207,94,.20));
+  filter:blur(46px);animation:apGlowSpin 14s linear infinite}
+@keyframes apGlowSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.apParticle{position:absolute;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,#fff8e1,#ffcf5e 55%,transparent 72%);
+  animation:apFloat 4.6s ease-in-out infinite}
+@keyframes apFloat{0%{opacity:0;transform:translateY(16px) scale(.6)}35%{opacity:.95}
+  70%{opacity:.7}100%{opacity:0;transform:translateY(-42px) scale(1.15)}}
+.apClose{position:absolute;right:26px;top:22px;z-index:5;width:52px;height:52px;border-radius:50%;
+  background:rgba(10,20,30,.88);border:1px solid rgba(255,207,94,.65);color:#ffe9a3;font-size:22px;font-weight:900}
+.apHead{position:absolute;left:0;right:0;top:26px;z-index:4;text-align:center;pointer-events:none}
+.apSeries{font-size:15px;font-weight:900;letter-spacing:4px;color:#ffd75e}
+.apName{font-size:46px;letter-spacing:2px;margin:6px 0 4px;
+  background:linear-gradient(100deg,#fff3d6,#ffcf5e,#ff8a3a,#ff4fa3,#7d9bff,#2ee6a8,#ffcf5e);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:prismFlow 4s linear infinite}
+.apState{font-size:15px;color:#cfe0ec;font-weight:700}
+.apStage{position:absolute;left:120px;right:440px;top:150px;bottom:36px;z-index:3;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:1100px;touch-action:none}
+.apSpin{position:relative;transform-style:preserve-3d;animation:apSway 5.2s ease-in-out infinite;will-change:transform}
+.apSpin.dragging{animation:none}
+@keyframes apSway{0%,100%{transform:rotateY(-15deg) translateY(0)}50%{transform:rotateY(15deg) translateY(-12px)}}
+.apBig{height:452px;width:560px;max-width:100%;filter:drop-shadow(0 34px 34px rgba(0,0,0,.65))}
+.apSweep{position:absolute;inset:-4% -8%;pointer-events:none;overflow:hidden;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.34) 50%,transparent 58%);
+  background-size:260% 100%;animation:apSweepMove 3.4s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes apSweepMove{0%{background-position:120% 0}55%,100%{background-position:-60% 0}}
+.apFloor{width:440px;height:44px;margin-top:6px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(255,207,94,.4),rgba(255,79,163,.16) 55%,transparent 72%);filter:blur(7px)}
+.apHint{margin-top:8px;font-size:14px;color:#93a9ba;font-weight:700}
+.apNav{position:absolute;top:calc(50% - 46px);z-index:5;width:58px;height:92px;
+  background:rgba(10,20,30,.82);border:1px solid rgba(170,200,220,.4);color:#fff;font-size:40px;font-weight:900}
+.apNav.prev{left:26px}.apNav.next{right:372px}
+.apParams{position:absolute;right:26px;top:150px;bottom:36px;width:322px;z-index:4;
+  background:rgba(13,24,36,.92);border:1px solid rgba(255,207,94,.5);padding:18px;
+  display:flex;flex-direction:column;gap:9px;overflow:auto;touch-action:pan-y}
+.apParam{display:flex;justify-content:space-between;gap:12px;padding:9px 11px;
+  background:rgba(255,255,255,.045);border:1px solid rgba(170,200,220,.2);font-size:14.5px}
+.apParam span{color:#93a9ba;font-weight:700;flex:none}.apParam b{text-align:right;color:#fff3d6}
+.apDesc{font-size:14px;line-height:1.65;color:#cfe0ec}
+.apBtns{display:flex;gap:9px;margin-top:auto}.apBtns button{flex:1;padding:12px 8px}
+.apCount{text-align:center;font-size:13px;color:#93a9ba;font-weight:700}
+
+/* 设置-检查更新 */
+.updRow .actbtn{flex:none;padding:12px 20px}
+#updBarWrap{height:10px}
+@media (prefers-reduced-motion:reduce){
+  .apSpin,.apGlow,.apParticle,.apSweep,.prismTag,.prismText,.apName,
+  .prismCell:before,.prismCard:before,.apGridCard:before{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -783,7 +878,8 @@ rarities:{
  blue:{name:'蓝色 · 3级',short:'蓝',tier:3,color:'#2f8cff',text:'#ffffff',desc:'中等稀有度，新手友好'},
  purple:{name:'紫色 · 4级',short:'紫',tier:4,color:'#9b4dff',text:'#ffffff',desc:'主力装备，防护明显提升，高级子弹仍可能击穿'},
  gold:{name:'金色 · 5级',short:'金',tier:5,color:'#f5b921',text:'#2a1c00',desc:'高级装备，轻便灵活，防护强'},
- red:{name:'红色 · 6级',short:'红',tier:6,color:'#e8322a',text:'#ffffff',desc:'顶级装备，防护最强，任务或高风险区域获取'}
+ red:{name:'红色 · 6级',short:'红',tier:6,color:'#e8322a',text:'#ffffff',desc:'顶级装备，防护最强，任务或高风险区域获取'},
+ prism:{name:'炫彩虹金 · 7级',short:'虹',tier:7,color:'#ffcf5e',text:'#2a1c00',desc:'高于红色的棱镜传说档：Apple 收藏系列专属，流光虹金，保险柜/BOSS低概率掉落，交易行也可收藏'}
 },
 operators:[
  {id:'op1',name:'安安',role:'突击',desc:'数学暴击：数学题答对攻击更强。勇敢冲在最前面。',bonus:'math'},
@@ -791,7 +887,7 @@ operators:[
  {id:'op3',name:'小乐',role:'医疗',desc:'语文恢复：语文题答对恢复爱心。温柔可靠。',bonus:'cn'},
  {id:'op4',name:'小虎',role:'工程',desc:'综合物资：开箱物资更多。力气最大。',bonus:'loot'}],
 /* 大扩容目录由文件末尾单一生成器填充：枪械26 / 近战刀12 / 头盔护甲背包各18 / 枪皮30 / 干员皮20 /
-   配件34 / 弹药33 / 收集品50 / 消耗品24 / 钥匙12 / 材料18，仓库与交易行共用。 */
+   配件34 / 弹药33 / 收集品58（含Apple收藏8） / 消耗品24 / 钥匙12 / 材料18，仓库与交易行共用。 */
 gear:{helmet:[],armor:[],pack:[]},weapons:[],knives:[],mods:[],gunSkins:[],opSkins:[],items:[],
 cats:[
  {k:'fav',name:'收藏',ic:'★'},{k:'weapon',name:'武器',ic:'⌖'},{k:'gear',name:'装备',ic:'⬡'},
@@ -856,10 +952,10 @@ actions:[
 /* 爆率表（详见 README-economy.md）：不肝不白给，保底兜底 */
 drops:{
  crate:{white:.42,green:.28,blue:.17,purple:.09,gold:.03,red:.01},
- safe:{white:.05,green:.18,blue:.32,purple:.28,gold:.12,red:.05},
- boss:{purple:.45,gold:.40,red:.15},
- daily:{blue:.35,purple:.40,gold:.18,red:.07},
- hidden:{green:.30,blue:.38,purple:.22,gold:.08,red:.02},
+ safe:{white:.05,green:.18,blue:.32,purple:.28,gold:.11,red:.04,prism:.02},
+ boss:{purple:.42,gold:.37,red:.15,prism:.06},
+ daily:{blue:.35,purple:.38,gold:.17,red:.07,prism:.03},
+ hidden:{green:.30,blue:.37,purple:.22,gold:.08,red:.02,prism:.01},
  answerBonus:1.5,
  pityBlue:8,pityPurple:25,pityGold:60,
  failRetain:.5
@@ -1124,7 +1220,7 @@ D.operators.forEach(op=>{
  });
 });
 
-/* ---- 物品：弹药33 收集品50 消耗品24 钥匙12 材料18 ---- */
+/* ---- 物品：弹药33 收集品58（普通50+Apple收藏8） 消耗品24 钥匙12 材料18 ---- */
 const items=[];
 const pushItem=o=>items.push(Object.assign({buyable:true},o));
 /* 弹药：11种口径 × 3档 */
@@ -1146,7 +1242,7 @@ calibers.forEach(([cal,calLabel,type],ci)=>{
    desc:'使用后下一局开局弹药 +'+(cal==='556'&&gi===1?60:ammo)+(dmg?'，伤害 +'+dmg:'')+'。适配'+type+'（'+calLabel+'），口径对上效果全额。'});
  });
 });
-/* 收集品50 */
+/* 收集品50（白1到红6）+ Apple收藏8（炫彩虹金7级） */
 const colNames={
  1:['旧徽章','训练奖牌','地图碎片','信号电池','军用水壶','指南针','战术手套','护目镜','营地旗帜','补给标签','侦察笔记','旧钥匙扣'],
  2:['铜制奖牌','林地徽章','城市纪念票','麦穗标本','冰晶碎片','无线电耳机','夜行手电','折叠望远镜','信号发射器','维修手册'],
@@ -1165,6 +1261,29 @@ Object.keys(colNames).forEach(tk=>{
    buyable:tier<=3,desc:D.rarities[R(tier)].name+'收集品。'+(tier>=4?'行动限定，保险柜/BOSS/高风险区域获取，交易行高价回收。':'可在交易行买卖，收藏室记录收集进度。')});
  });
 });
+
+/* ---- Apple 收藏系列 8（炫彩虹金 · 7级，高于红色6级）----
+   原创矢量渲染（main.js appleArt），按实物长宽比例缩小绘制，金属边框+玻璃
+   屏幕质感，不使用官方图片/标志。dims=[宽,高,厚]mm 为实物近似尺寸，
+   展示参数与之对应。交易行「收集品-Apple系列」可买入收藏（价格高但不肝：
+   答题/撤离/任务稳定攒金币即可），保险柜2%/BOSS6%/每日物资3%/隐藏房间1%
+   低概率掉落；卖出按行情价+收藏室加成，收藏价值保值。 */
+const appleDefs=[
+ ['apple-duo','iPhone Duo 折叠屏','fold',28800,10,[167,120,9.5],'约 260g','展开 7.8 英寸 · 合上 5.5 英寸','A20 Pro','钛金属边框','双屏对折展开像小平板，铰链严丝合缝，合上是口袋里的手机，展开是掌上影院。特种小队情报终端同款。','#c8ccd4','#f2f4f7','#7d9bff'],
+ ['apple-17promax','iPhone 17 Pro Max','phone',23800,9,[78,163.4,8.75],'233g','6.9 英寸 ProMotion','A19 Pro','铝合金一体机身','最新旗舰大屏，横贯式相机平台三摄齐全，续航拉满。拍照、导航、查题一把抓。','#e8842c','#f5a65b','#ffb03a'],
+ ['apple-ipadpro','iPad Pro 13 英寸','tablet',25800,9,[281.6,215.5,5.1],'579g','13 英寸 Tandem OLED','M5','超薄铝合金','薄得像一本练习册，屏幕亮得像窗户。孩子上课、画画、看课件的主力大屏。','#3a3f47','#565d68','#22d3ee'],
+ ['apple-macbookpro','MacBook Pro 14 英寸','laptop',26800,10,[312.6,221.2,15.5],'1.55kg','14.2 英寸 Liquid Retina XDR','M5','深空黑铝合金','合上是笔记本，打开是工作站。剪视频、写代码、做课件都快得飞起。','#2b2e34','#43484f','#9b4dff'],
+ ['apple-watchultra','Apple Watch Ultra 3','watch',18800,8,[44,49,12],'61.6g','49mm Retina','S10','航空级钛金属','橙色表冠、钛金属表壳，潜水登山都不怕。心率、睡眠、运动全记录。','#c9cdd4','#e8ebef','#ff7a1a'],
+ ['apple-airpodspro','AirPods Pro 3','airpods',12800,7,[60.6,45.2,21.7],'5.55g/只','主动降噪','H2','亮面充电盒','小小两颗，降噪一开世界安静。听英语听力、跟读发音的秘密武器。','#e9ebee','#ffffff','#2ee6a8'],
+ ['apple-visionpro','Vision Pro','vision',29800,11,[160,100,80],'约 750g','双眼 4K Micro-OLED','M5 + R1','铝合金+层压玻璃','戴上就像走进大屏幕里，恐龙从墙里走出来。空间计算的未来眼镜。','#d7dae0','#f4f6f9','#ff4fa3'],
+ ['apple-airpodsmax','AirPods Max','max',15800,8,[168.6,187.3,83.4],'386g','头戴式降噪','H1 双芯','阳极氧化铝耳罩','不锈钢头梁+织物耳罩，戴上像走进音乐厅。听歌、看电影沉浸感拉满。','#7d8aa0','#aebdd2','#2f8cff']];
+appleDefs.forEach(([id,name,art,price,reqLv,dims,weight,screen,chip,material,desc,frame,body,accent])=>{
+ pushItem({id,name,cat:'col',sub:'Apple 收藏',tier:7,rarity:'prism',
+  img:'item-col1.webp',filter:'none',price,buyable:true,reqLv,
+  apple:{art,dims,weight,screen,chip,material,frame,body,accent},
+  desc:'Apple 收藏系列 · 炫彩虹金7级。'+desc+'实物约 '+dims[0]+'×'+dims[1]+'×'+dims[2]+'mm，'+weight+'，'+screen+'，'+chip+' 芯片，'+material+'。点「放大展示」旋转欣赏。'});
+});
+
 /* 消耗品24 */
 const conDefs=[
  ['med1','急救包',1,{hp:20}],['med2','能量饮料',1,{speed:8}],['med3','医疗箱',2,{hp:50}],
@@ -1234,6 +1353,7 @@ D.catalogCounts={
  mods:D.mods.reduce((a,m)=>a+m.options.length-1,0),
  ammo:items.filter(i=>i.cat==='ammo').length,
  col:items.filter(i=>i.cat==='col').length,
+ apple:items.filter(i=>i.apple).length,
  con:items.filter(i=>i.cat==='con').length,
  key:items.filter(i=>i.cat==='key').length,
  mat:items.filter(i=>i.cat==='mat').length};
@@ -2544,7 +2664,7 @@ const api={joy:{x:0,y:0},running:false,
          .setDisplaySize(safe?122:boss?158:136,safe?136:boss?136:118).setDepth(y+44);
        if(boss)img.setTint(0xffd9a8);
        if(daily)img.setTint(0xffe9a8);
-       const labelTxt=boss?'BOSS战备箱 · 红色6级机会':enemy?'战备箱 · 搜刮':safe?'保险柜 · 拼单词开':
+       const labelTxt=boss?'BOSS战备箱 · 红6/虹金7机会':enemy?'战备箱 · 搜刮':safe?'保险柜 · 拼单词开':
          daily?'今日高价值物资 · 答题开':'物资箱 · 答题开';
        const label=this.add.text(x,y-(safe?98:90),labelTxt,
          {fontSize:'26px',fontStyle:'bold',color:boss?'#ffd9a8':enemy?'#ffb3ab':safe||daily?'#ffe1ae':'#fff',
@@ -2692,7 +2812,7 @@ const api={joy:{x:0,y:0},running:false,
        }
        if(this.mapDef.boss){
          defs.push({x:4520,y:1560,name:this.theme.boss,boss:true});
-         this.toast(this.theme.boss+'守着东北保险柜！打倒他有红色6级奖励机会');
+         this.toast(this.theme.boss+'守着东北保险柜！打倒他有红色6级/Apple虹金7级奖励机会');
        }
        defs.forEach((d,i)=>{
          const {x,y}=d,boss=d.boss;
@@ -2772,10 +2892,10 @@ const api={joy:{x:0,y:0},running:false,
        const D=window.GAME_DATA.drops;
        const w={...table};
        const quality=(this.diff.dropMul||1)*(this.opts.parentDropMul||1);
-       ['blue','purple','gold','red'].forEach(r=>{if(w[r])w[r]*=quality;});
-       if(bonus)['blue','purple','gold','red'].forEach(r=>{if(w[r])w[r]*=D.answerBonus;});
+       ['blue','purple','gold','red','prism'].forEach(r=>{if(w[r])w[r]*=quality;});
+       if(bonus)['blue','purple','gold','red','prism'].forEach(r=>{if(w[r])w[r]*=D.answerBonus;});
        let pool=Object.keys(w).filter(r=>w[r]>0);
-       const rank={white:1,green:2,blue:3,purple:4,gold:5,red:6};
+       const rank={white:1,green:2,blue:3,purple:4,gold:5,red:6,prism:7};
        if(this.pity.gold>=D.pityGold)pool=pool.filter(r=>rank[r]>=5);
        else if(this.pity.purple>=D.pityPurple)pool=pool.filter(r=>rank[r]>=4);
        else if(this.pity.blue>=D.pityBlue)pool=pool.filter(r=>rank[r]>=3);
@@ -2791,6 +2911,10 @@ const api={joy:{x:0,y:0},running:false,
      dropForRarity(rarity,source){
        const G=window.GAME_DATA,items=G.items;
        const tier=G.rarities[rarity].tier;
+       if(rarity==='prism'){ /* 炫彩虹金7级：Apple收藏系列专属掉落 */
+         const pool=items.filter(it=>it.apple);
+         const item=pool[(Math.random()*pool.length)|0];
+         return{kind:'item',id:item.id,qty:1,name:item.name,rarity:item.rarity};}
        const gearChance=(source==='safe'||source==='boss')?.20:source==='daily'||source==='hidden'?.14:.08;
        if(Math.random()<gearChance){
          const kinds=['gear','weapon','knife','mod'];
@@ -2838,7 +2962,7 @@ const api={joy:{x:0,y:0},running:false,
        if(found)found.qty++;else this.drops.push(Object.assign({_key:key},drop));
        const col=(window.GAME_DATA.rarities[drop.rarity]||{}).color||'#ffd75e';
        this.gainFloat(x,y-128,(window.GAME_DATA.rarities[drop.rarity]||{}).name+' · '+drop.name,col);
-       if(drop.rarity==='red'||drop.rarity==='gold')this.sfx('rare');
+       if(drop.rarity==='red'||drop.rarity==='gold'||drop.rarity==='prism')this.sfx('rare');
        return{item:drop,rarity:drop.rarity};
      }
      enemyTable(){
@@ -3192,7 +3316,7 @@ const api={joy:{x:0,y:0},running:false,
          e.tag.setVisible(false);e.hpBg.setVisible(false);e.hpFg.setVisible(false);
          const box=this.spawnCrate(e.sprite.x,e.sprite.y+26,e.boss?'bossBox':'enemyBox',0);
          this.gainFloat(box.x,box.y-96,'战备箱出现！','#ffb3ab');
-         this.toast(e.boss?this.theme.boss+'倒下了！BOSS战备箱出现，红色6级奖励机会':'敌人倒下变成战备箱，走近点「互动」搜刮装备');
+         this.toast(e.boss?this.theme.boss+'倒下了！BOSS战备箱出现，红色6级/Apple虹金7级奖励机会':'敌人倒下变成战备箱，走近点「互动」搜刮装备');
        });
      }
      enemyShoot(e,time){
@@ -3529,6 +3653,197 @@ function sheet(html){$('#sheetBox').innerHTML=html;$('#sheet').classList.remove(
 function closeSheet(){$('#sheet').classList.add('hidden');}
 function coinbar(){return `<div class="coinbar"><span class="coin"><i>◉</i>${S.coins.toLocaleString()}</span><span class="curTicket" title="皮肤兑换券">券 ${S.tickets}</span><span class="curBadge" title="干员徽章">徽 ${S.badges}</span><span class="lv">Lv.${S.level}</span></div>`;}
 function head(title,sub){return `<div class="pageBg"></div><button class="back" data-go="home"><span class="arr">‹</span></button><div class="ptitle">${title}${sub?`<small>${sub}</small>`:''}</div>${coinbar()}`;}
+/* ===== Apple 收藏系列：原创矢量渲染（按实物长宽比例缩小，金属+玻璃质感）=====
+   不使用官方图片/标志；viewBox 直接用实物毫米尺寸，卡片/仓库/展示共用。 */
+const COL_TOTAL=D.items.filter(x=>x.cat==='col').length;
+const appleItems=()=>D.items.filter(x=>x.apple);
+let appleUid=0;
+function appleArt(it,cls){
+  const a=it.apple;if(!a)return'';
+  const u='ap'+(++appleUid),[W,H]=a.dims;
+  const defs=`<defs>
+    <linearGradient id="${u}m" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset=".28" stop-color="${a.frame}"/>
+      <stop offset=".55" stop-color="${a.body}"/><stop offset=".8" stop-color="${a.frame}"/>
+      <stop offset="1" stop-color="#5a6068"/></linearGradient>
+    <linearGradient id="${u}s" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1e3a"/><stop offset=".45" stop-color="${a.accent}"/>
+      <stop offset=".78" stop-color="#7d4dff"/><stop offset="1" stop-color="#ff8a3a"/></linearGradient>
+    <linearGradient id="${u}g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".4" stop-color="#ffffff" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="${u}l" cx=".35" cy=".3" r=".9">
+      <stop offset="0" stop-color="#3d4b63"/><stop offset=".6" stop-color="#10161f"/><stop offset="1" stop-color="#05080d"/></radialGradient>
+  </defs>`;
+  const shadow=(cx,cy,rx)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${rx*.09}" fill="#000" opacity=".45"/>`;
+  const shine=(x,y,w,h,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="url(#${u}g)"/>`;
+  const lens=(cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${u}m)"/><circle cx="${cx}" cy="${cy}" r="${r*.72}" fill="url(#${u}l)"/><circle cx="${cx-r*.25}" cy="${cy-r*.25}" r="${r*.2}" fill="#bfe3ff" opacity=".9"/>`;
+  let vb=`0 0 ${W} ${H}`,body='';
+  if(a.art==='phone'){
+    body=`${shadow(W/2,H-2,W*.46)}
+    <rect x="3" y="3" width="${W-6}" height="${H-8}" rx="13" fill="url(#${u}m)"/>
+    <rect x="6.5" y="6.5" width="${W-13}" height="${H-15}" rx="10.5" fill="#0a0d12"/>
+    <rect x="9" y="9" width="${W-18}" height="${H-20}" rx="8.5" fill="url(#${u}s)"/>
+    <circle cx="${W*.72}" cy="${H*.34}" r="${W*.34}" fill="#ffffff" opacity=".16"/>
+    <circle cx="${W*.2}" cy="${H*.72}" r="${W*.42}" fill="#000000" opacity=".18"/>
+    <rect x="${W/2-11}" y="13" width="22" height="6.5" rx="3.2" fill="#05070a"/>
+    <rect x="12" y="12" width="${W-24}" height="30" rx="9" fill="${a.frame}" opacity=".92"/>
+    ${lens(23,22,6.4)}${lens(23,34,6.4)}${lens(37,28,6.4)}
+    <circle cx="${W-19}" cy="20" r="3" fill="#fff3c8"/><circle cx="${W-19}" cy="31" r="2.2" fill="#2a2f38"/>
+    <rect x="1" y="42" width="2.6" height="16" rx="1.3" fill="#8a9099"/><rect x="1" y="62" width="2.6" height="10" rx="1.3" fill="#8a9099"/>
+    <rect x="${W-3.6}" y="48" width="2.6" height="20" rx="1.3" fill="#8a9099"/>
+    ${shine(9,9,W-18,H-20,8.5)}`;
+  }else if(a.art==='fold'){
+    const pw=W/2;
+    body=`${shadow(W/2,H-2,W*.47)}
+    <rect x="4" y="5" width="${pw-3}" height="${H-12}" rx="10" fill="url(#${u}m)"/>
+    <rect x="${pw+1}" y="5" width="${pw-5}" height="${H-12}" rx="10" fill="url(#${u}m)"/>
+    <rect x="8" y="9" width="${pw-11}" height="${H-20}" rx="7" fill="url(#${u}s)"/>
+    <rect x="${pw+5}" y="9" width="${pw-13}" height="${H-20}" rx="7" fill="url(#${u}s)" opacity=".88"/>
+    <circle cx="${W*.68}" cy="${H*.36}" r="${H*.34}" fill="#ffffff" opacity=".15"/>
+    <rect x="${pw-2.2}" y="7" width="4.4" height="${H-16}" rx="2.2" fill="#6b7178"/>
+    <rect x="${pw-1}" y="7" width="1.2" height="${H-16}" fill="#dfe3e8" opacity=".8"/>
+    <rect x="14" y="14" width="34" height="24" rx="7" fill="${a.frame}" opacity=".9"/>
+    ${lens(24,22,5)}${lens(24,32,5)}${lens(38,27,5)}
+    <circle cx="${pw+16}" cy="18" r="2.6" fill="#0a0d12"/>
+    <rect x="${W-30}" y="${H-26}" width="20" height="4" rx="2" fill="#ffffff" opacity=".75"/>
+    ${shine(8,9,W-16,H-20,7)}`;
+  }else if(a.art==='tablet'){
+    body=`${shadow(W/2,H-3,W*.46)}
+    <rect x="4" y="4" width="${W-8}" height="${H-10}" rx="16" fill="url(#${u}m)"/>
+    <rect x="10" y="10" width="${W-20}" height="${H-22}" rx="11" fill="#0a0d12"/>
+    <rect x="15" y="15" width="${W-30}" height="${H-32}" rx="8" fill="url(#${u}s)"/>
+    <circle cx="${W*.76}" cy="${H*.3}" r="${H*.42}" fill="#ffffff" opacity=".14"/>
+    <circle cx="${W*.18}" cy="${H*.78}" r="${H*.5}" fill="#000" opacity=".16"/>
+    <circle cx="${W/2}" cy="12.5" r="2.6" fill="#1c2733"/><circle cx="${W/2}" cy="12.5" r="1.1" fill="#7db8e8"/>
+    ${[0,1,2].map(i=>`<circle cx="${W-24+i*7}" cy="${H-16}" r="1.7" fill="#9aa2ac"/>`).join('')}
+    <g transform="rotate(24 ${W*.8} ${H*.86})"><rect x="${W*.8-4}" y="${H*.86-52}" width="8" height="104" rx="4" fill="#f4f6f8"/><path d="M${W*.8-4} ${H*.86+52} L${W*.8} ${H*.86+64} L${W*.8+4} ${H*.86+52} Z" fill="#c9ced6"/></g>
+    ${shine(15,15,W-30,H-32,8)}`;
+  }else if(a.art==='laptop'){
+    vb=`0 0 ${W} ${H+58}`;
+    const sh=H+6;
+    body=`${shadow(W/2,sh+48,W*.47)}
+    <rect x="14" y="4" width="${W-28}" height="${sh-16}" rx="13" fill="url(#${u}m)"/>
+    <rect x="20" y="10" width="${W-40}" height="${sh-28}" rx="9" fill="#0a0d12"/>
+    <rect x="25" y="15" width="${W-50}" height="${sh-38}" rx="6" fill="url(#${u}s)"/>
+    <circle cx="${W*.74}" cy="${sh*.3}" r="${sh*.4}" fill="#ffffff" opacity=".14"/>
+    <rect x="${W/2-26}" y="10" width="52" height="11" rx="5" fill="#0a0d12"/>
+    <path d="M8 ${sh-8} L${W-8} ${sh-8} L${W+2} ${sh+34} Q${W+2} ${sh+44} ${W-12} ${sh+44} L12 ${sh+44} Q-2 ${sh+44} -2 ${sh+34} Z" fill="url(#${u}m)"/>
+    ${[0,1,2].map(r=>[0,1,2,3,4,5,6,7,8,9,10,11].map(c=>`<rect x="${34+c*21}" y="${sh+1+r*8}" width="16" height="5.5" rx="1.6" fill="#151a21" opacity=".85"/>`).join('')).join('')}
+    <rect x="${W/2-42}" y="${sh+26}" width="84" height="13" rx="4" fill="#ffffff" opacity=".14"/>
+    <rect x="${W/2-52}" y="${sh+40}" width="104" height="4.5" rx="2.2" fill="#000" opacity=".35"/>
+    ${shine(25,15,W-50,sh-38,6)}`;
+  }else if(a.art==='watch'){
+    vb=`0 0 92 150`;
+    body=`${shadow(46,146,36)}
+    <path d="M30 4 Q46 -2 62 4 L58 44 L34 44 Z" fill="#e8641c"/>
+    <path d="M34 106 L58 106 L62 146 Q46 152 30 146 Z" fill="#e8641c"/>
+    ${[14,26,38].map(y=>`<circle cx="46" cy="${y+96}" r="3" fill="#8a3a08"/>`).join('')}
+    <rect x="14" y="40" width="64" height="72" rx="19" fill="url(#${u}m)"/>
+    <rect x="19" y="45" width="54" height="62" rx="15" fill="#05080d"/>
+    <circle cx="46" cy="76" r="21" fill="none" stroke="#fa2d48" stroke-width="5.5"/>
+    <circle cx="46" cy="76" r="13.5" fill="none" stroke="#a6ff3e" stroke-width="5"/>
+    <circle cx="46" cy="76" r="6.5" fill="none" stroke="#04c7dd" stroke-width="4.5"/>
+    <text x="46" y="59" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">10:09</text>
+    <rect x="78" y="56" width="6" height="15" rx="3" fill="#e8641c"/>
+    ${[0,1,2,3].map(i=>`<rect x="79" y="${58+i*3.4}" width="4" height="1.4" fill="#8a3a08"/>`).join('')}
+    <rect x="78" y="78" width="5" height="20" rx="2.5" fill="#9aa2ac"/>
+    <circle cx="24" cy="52" r="3.4" fill="#ff7a1a"/>
+    ${shine(19,45,54,62,15)}`;
+  }else if(a.art==='airpods'){
+    vb=`0 0 118 92`;
+    body=`${shadow(59,88,50)}
+    <rect x="8" y="18" width="62" height="64" rx="17" fill="url(#${u}m)"/>
+    <path d="M8 38 Q39 30 70 38 L70 42 Q39 35 8 42 Z" fill="#c3c9d1"/>
+    <circle cx="39" cy="58" r="3" fill="#2ee6a8"/>
+    <rect x="30" y="78" width="18" height="3.4" rx="1.7" fill="#9aa2ac"/>
+    <g><circle cx="90" cy="34" r="14" fill="url(#${u}m)"/><ellipse cx="84" cy="30" rx="6" ry="8" fill="#dfe3e8" transform="rotate(-24 84 30)"/>
+    <rect x="94" y="42" width="9" height="38" rx="4.5" fill="url(#${u}m)"/><circle cx="98.5" cy="74" r="2.4" fill="#8a9099"/></g>
+    <g opacity=".92"><circle cx="104" cy="52" r="11" fill="url(#${u}m)"/><ellipse cx="99" cy="49" rx="4.6" ry="6.4" fill="#dfe3e8" transform="rotate(-24 99 49)"/>
+    <rect x="107" y="58" width="7.6" height="28" rx="3.8" fill="url(#${u}m)"/></g>
+    ${shine(8,18,62,64,17)}`;
+  }else if(a.art==='vision'){
+    vb=`0 0 190 128`;
+    body=`${shadow(95,122,78)}
+    <path d="M28 34 Q95 8 162 34 L156 58 Q95 40 34 58 Z" fill="#d8dce2"/>
+    ${[0,1,2,3,4,5,6].map(i=>`<line x1="${44+i*17}" y1="30" x2="${44+i*17}" y2="48" stroke="#aab1ba" stroke-width="2.4"/>`).join('')}
+    <path d="M18 52 Q18 34 44 32 L146 32 Q172 34 172 52 Q172 92 138 104 Q112 112 95 98 Q78 112 52 104 Q18 92 18 52 Z" fill="url(#${u}m)"/>
+    <path d="M27 54 Q27 41 47 40 L143 40 Q163 41 163 54 Q163 86 134 96 Q111 103 95 91 Q79 103 56 96 Q27 86 27 54 Z" fill="url(#${u}s)"/>
+    <ellipse cx="66" cy="62" rx="17" ry="10" fill="#ffffff" opacity=".28" transform="rotate(-14 66 62)"/>
+    <ellipse cx="124" cy="62" rx="17" ry="10" fill="#ffffff" opacity=".2" transform="rotate(14 124 62)"/>
+    <circle cx="40" cy="88" r="4" fill="#141a21"/><circle cx="150" cy="88" r="4" fill="#141a21"/>
+    <rect x="84" y="26" width="22" height="7" rx="3.5" fill="#9aa2ac"/>
+    <path d="M27 54 Q27 41 47 40 L143 40 Q163 41 163 54 Q163 86 134 96 Q111 103 95 91 Q79 103 56 96 Q27 86 27 54 Z" fill="url(#${u}g)"/>`;
+  }else if(a.art==='max'){
+    vb=`0 0 176 196`;
+    body=`${shadow(88,190,70)}
+    <path d="M34 128 Q30 34 88 26 Q146 34 142 128" fill="none" stroke="#e8ebef" stroke-width="15"/>
+    <path d="M34 128 Q30 34 88 26 Q146 34 142 128" fill="none" stroke="#aebdd2" stroke-width="15" stroke-dasharray="3 5" opacity=".65"/>
+    <rect x="26" y="96" width="17" height="52" rx="8" fill="url(#${u}m)"/>
+    <rect x="133" y="96" width="17" height="52" rx="8" fill="url(#${u}m)"/>
+    <rect x="8" y="112" width="52" height="72" rx="24" fill="url(#${u}m)"/>
+    <rect x="116" y="112" width="52" height="72" rx="24" fill="url(#${u}m)"/>
+    <rect x="17" y="121" width="34" height="54" rx="17" fill="#5d6b80"/>
+    <rect x="125" y="121" width="34" height="54" rx="17" fill="#5d6b80"/>
+    ${[0,1,2,3,4].map(r=>[0,1,2].map(c=>`<circle cx="${25+c*9}" cy="${130+r*10}" r="1.7" fill="#39465a"/><circle cx="${133+c*9}" cy="${130+r*10}" r="1.7" fill="#39465a"/>`).join('')).join('')}
+    <circle cx="152" cy="106" r="6" fill="url(#${u}m)"/><rect x="126" y="102" width="13" height="5" rx="2.5" fill="#8a9099"/>
+    ${shine(8,112,52,72,24)}${shine(116,112,52,72,24)}`;
+  }
+  return `<svg class="appleArt ${cls||''}" viewBox="${vb}" role="img" aria-label="${escHtml(it.name)}" preserveAspectRatio="xMidYMid meet">${defs}${body}</svg>`;
+}
+/* 放大展示：全屏大图 + 旋转流光 + 粒子 + 实物参数，可拖动旋转，左右切换 */
+function appleShowcase(id){
+  const list=appleItems();let idx=list.findIndex(x=>x.id===id);if(idx<0)idx=0;
+  closeAppleShowcase();
+  const ov=document.createElement('div');ov.id='appleShow';ov.className='appleShow';
+  $('#stage').appendChild(ov);
+  const renderShow=()=>{
+    const it=list[idx],a=it.apple,owned=(S.bag[it.id]||0)>0;
+    const particles=Array.from({length:30},(_,i)=>{
+      const x=(i*37+13)%100,y=(i*53+7)%100,s=3+(i%4)*2,d=(i%7)*.55;
+      return `<i class="apParticle" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;animation-delay:${d}s"></i>`;}).join('');
+    ov.innerHTML=`<div class="apGlow"></div>${particles}
+    <button class="apClose" data-ap-close aria-label="关闭展示">✕</button>
+    <div class="apHead"><span class="apSeries">Apple 收藏系列 · 炫彩虹金 7级</span>
+      <h2 class="apName">${it.name}</h2>
+      <span class="apState">${owned?'已收藏 x'+(S.bag[it.id]||0)+' · 在仓库里':'尚未收藏 · 交易行可买入 / 保险柜·BOSS低概率掉落'}</span></div>
+    <button class="apNav prev" data-ap-nav="-1" aria-label="上一件">‹</button>
+    <div class="apStage" id="apStage"><div class="apSpin" id="apSpin">${appleArt(it,'apBig')}<span class="apSweep"></span></div>
+      <div class="apFloor"></div><p class="apHint">拖动旋转 · 按实物比例 ${a.dims[0]}×${a.dims[1]}×${a.dims[2]}mm 缩小渲染</p></div>
+    <button class="apNav next" data-ap-nav="1" aria-label="下一件">›</button>
+    <aside class="apParams">
+      ${[['实物尺寸',a.dims[0]+' × '+a.dims[1]+' × '+a.dims[2]+' mm'],['重量',a.weight],
+         ['屏幕 / 形态',a.screen],['芯片',a.chip],['材质',a.material],
+         ['收藏价值','◉ '+it.price.toLocaleString()+' · Lv.'+it.reqLv+' 解锁']]
+        .map(([k,v])=>`<div class="apParam"><span>${k}</span><b>${v}</b></div>`).join('')}
+      <p class="apDesc">${it.desc}</p>
+      <div class="apBtns"><button class="actbtn" data-ap-market>去交易行看看</button>
+      <button class="ghostbtn" data-ap-close>关闭</button></div>
+      <p class="apCount">${idx+1} / ${list.length} 件 · 集齐 Apple 全家桶</p>
+    </aside>`;
+    ov.querySelectorAll('[data-ap-close]').forEach(b=>b.addEventListener('click',closeAppleShowcase));
+    ov.querySelectorAll('[data-ap-nav]').forEach(b=>b.addEventListener('click',()=>{
+      idx=(idx+ +b.dataset.apNav+list.length)%list.length;renderShow();}));
+    ov.querySelector('[data-ap-market]').addEventListener('click',()=>{
+      closeAppleShowcase();marketMode='buy';marketCat='col';marketSub='apple';marketLimit=48;go('market');});
+    const stageEl=ov.querySelector('#apStage'),spin=ov.querySelector('#apSpin');
+    let dragId=null,startX=0,baseDeg=0,deg=0;
+    stageEl.addEventListener('pointerdown',e=>{
+      dragId=e.pointerId;startX=e.clientX;spin.classList.add('dragging');
+      try{stageEl.setPointerCapture(e.pointerId);}catch(err){}});
+    stageEl.addEventListener('pointermove',e=>{
+      if(e.pointerId!==dragId)return;
+      deg=Math.max(-52,Math.min(52,baseDeg+(e.clientX-startX)*.35));
+      spin.style.transform=`rotateY(${deg}deg)`;});
+    const endDrag=e=>{if(e.pointerId!==dragId)return;dragId=null;baseDeg=deg;
+      spin.classList.remove('dragging');};
+    stageEl.addEventListener('pointerup',endDrag);
+    stageEl.addEventListener('pointercancel',endDrag);
+  };
+  renderShow();
+}
+function closeAppleShowcase(){const ov=document.getElementById('appleShow');if(ov)ov.remove();}
+
 function logTrade(txt){S.tradeLog.unshift({t:Date.now(),txt});S.tradeLog=S.tradeLog.slice(0,30);save();}
 
 function modCompat(m,oi,w){return oi===0||(m.compat[oi]||[]).includes((w||weapon()).type);}
@@ -3592,8 +3907,9 @@ function catalog(){
     badges:sk.badges,facKey:'opTrain',facLv:sk.facLv,
     owned:S.ownedOpSkins.includes(sk.id),equipped:S.opSkin[sk.opId]===sk.id,buyable:true,sellable:false}));
   D.items.forEach(it=>out.push({key:'item:'+it.id,kind:'item',catKey:it.cat,itemId:it.id,
-    name:it.name,img:it.img,filter:it.filter,price:it.price,reqLv:1,rarity:it.rarity,tier:it.tier,
-    desc:it.desc,sub:it.sub||catName(it.cat),subKey:it.cat==='ammo'?(D.calibers.find(c=>c.id===it.caliber)||{}).type:it.cat,
+    name:it.name,img:it.img,filter:it.filter,price:it.price,reqLv:it.reqLv||1,rarity:it.rarity,tier:it.tier,
+    desc:it.desc,sub:it.sub||catName(it.cat),apple:it.apple||null,
+    subKey:it.apple?'apple':it.cat==='ammo'?(D.calibers.find(c=>c.id===it.caliber)||{}).type:it.cat,
     qty:S.bag[it.id]||0,owned:(S.bag[it.id]||0)>0,equipped:false,buyable:it.buyable!==false,sellable:true}));
   out.forEach((e,i)=>{e.waveIdx=i;e.cat=catName(e.catKey);e.fav=S.favs.includes(e.key);});
   return out;
@@ -3812,6 +4128,7 @@ function selectWarehouse(root,key){
 }
 /* 详情区按钮（穿脱/出售/使用/空槽穿上）单独绑定，详情原地刷新后重新绑新按钮 */
 function bindWhDetail(scope){
+  scope.querySelectorAll('[data-apple-show]').forEach(b=>b.addEventListener('click',()=>appleShowcase(b.dataset.appleShow)));
   scope.querySelectorAll('[data-wh-act]').forEach(b=>b.addEventListener('click',()=>whAction(b.dataset.whAct)));
   scope.querySelectorAll('[data-equip-gear]').forEach(b=>b.addEventListener('click',()=>{
     const [slot,idx]=b.dataset.equipGear.split(':');const i=+idx,it=D.gear[slot][i];
@@ -3937,7 +4254,7 @@ function whDetailHTML(entry,selKey){
   }
   if(!entry)return `<div class="whDetailImg">▦</div>
     <div class="whDetailInfo"><h3>仓库 ${used} / ${cap} 格 <small>特勤处 Lv.${S.up.store} 仓库扩容</small></h3>
-    <p>点左侧已装备格或右侧任意格子，在仓库内穿脱、出售。仓库与交易行共用大目录：枪械26、近战刀12、装备54、配件34、皮肤50、弹药33、收集品50、消耗品24、钥匙12、材料18。</p>
+    <p>点左侧已装备格或右侧任意格子，在仓库内穿脱、出售。仓库与交易行共用大目录：枪械26、近战刀12、装备54、配件34、皮肤50、弹药33、收集品58（含Apple收藏8）、消耗品24、钥匙12、材料18。</p>
     <p class="whStat">答对一题 +${studyCoinBase()} 金币 · 撤离带回物资 · 无每日上限</p></div>
     <div class="whDetailBtns"><button class="ghostbtn" disabled>点格子查看详情</button></div>`;
   const it=entry.item,r=rarity(it.rarity);
@@ -3966,16 +4283,20 @@ function whDetailHTML(entry,selKey){
   }else{
     const unit=sellPriceOf(entry),wave=marketWave(entry.waveIdx);
     const usable=['con','ammo','key'].includes(entry.catKey);
-    statLine=`持有 x${entry.totalQty}（本格 x${entry.qty}）· 交易行卖出约 ◉${unit}/个 · 行情 ${wave>=1?'▲':'▼'}${Math.abs(Math.round((wave-1)*100))}%`;
-    btns=`${usable?`<button class="actbtn" data-wh-act="use">使用（下一局生效）</button>`:`<button class="actbtn" data-wh-act="sellOne">卖出 1 个 ◉${unit}</button>`}
+    statLine=entry.apple
+      ?`Apple收藏 · 持有 x${entry.totalQty} · 实物 ${entry.apple.dims[0]}×${entry.apple.dims[1]}×${entry.apple.dims[2]}mm · ${entry.apple.weight} · 收藏价值 ◉${it.price.toLocaleString()} · 卖出约 ◉${unit}/个`
+      :`持有 x${entry.totalQty}（本格 x${entry.qty}）· 交易行卖出约 ◉${unit}/个 · 行情 ${wave>=1?'▲':'▼'}${Math.abs(Math.round((wave-1)*100))}%`;
+    btns=`${entry.apple?`<button class="actbtn apShowBtn" data-apple-show="${entry.itemId}">✦ 放大展示</button>`:usable?`<button class="actbtn" data-wh-act="use">使用（下一局生效）</button>`:`<button class="actbtn" data-wh-act="sellOne">卖出 1 个 ◉${unit}</button>`}
+          ${entry.apple?`<button class="ghostbtn" data-wh-act="sellOne">卖出 1 个 ◉${unit}</button>`:''}
           <button class="ghostbtn" data-wh-act="sellAll">全部卖出 x${entry.totalQty}</button>`;
   }
-  const detailImg=entry.kind==='gunskin'?window.SkinArt.gunHTML(it.img,entry.skin,'detailGun')
+  const detailImg=entry.apple?`<button class="apDetailBtn" data-apple-show="${entry.itemId}" aria-label="放大展示 ${it.name}">${appleArt(it,'apDetail')}</button>`
+    :entry.kind==='gunskin'?window.SkinArt.gunHTML(it.img,entry.skin,'detailGun')
     :entry.kind==='opskin'?`<span class="detailOpSkin">${heroHTML(entry.skin.opId,S.gear,true,entry.skin,true)}</span>`
     :`<img src="${img(it.img)}" style="filter:${it.filter||'none'}">`;
-  return `<div class="whDetailImg" style="border-color:${r.color}">${detailImg}</div>
+  return `<div class="whDetailImg${entry.apple?' prismBox':''}" style="border-color:${r.color}">${detailImg}</div>
     <div class="whDetailInfo">
-      <h3>${it.name} <span class="rarityTag" style="background:${r.color};color:${r.text}">${r.name}</span> <small>${entry.cat}${entry.equipped?' · 已装备':''}</small></h3>
+      <h3>${it.name} <span class="rarityTag${it.rarity==='prism'?' prismTag':''}" style="background:${r.color};color:${r.text}">${r.name}</span> <small>${entry.cat}${entry.equipped?' · 已装备':''}</small></h3>
       <p>${it.desc||''}</p><p class="whStat">${statLine}</p>
     </div>
     <div class="whDetailBtns">${btns}</div>`;
@@ -3993,9 +4314,9 @@ function warehouse(el){
   if(whSel&&whSel!=='empty'&&!whSel.startsWith('empty:')&&!sel)whSel=null;
   const emptyCount=filter==='all'&&!whQuery&&whRarity==='all'?Math.min(36,Math.max(0,cap-used)):0;
   const spanCls=e=>e.kind==='weapon'?' span3':e.kind==='knife'?' span2':(e.kind==='gear'&&(e.slot==='armor'||e.slot==='pack'))?' span2':'';
-  const cell=e=>{const r=rarity(e.item.rarity);return `<button class="whCell${spanCls(e)} ${e.key===whSel?'sel':''}" data-wh="${e.key}" style="border-top:3px solid ${r.color}">
+  const cell=e=>{const r=rarity(e.item.rarity);return `<button class="whCell${spanCls(e)}${e.apple?' prismCell':''} ${e.key===whSel?'sel':''}" data-wh="${e.key}" style="border-top:3px solid ${r.color}">
     <b>${e.item.name}</b><small style="color:${r.color}">${r.name} · ${e.sub||e.cat}</small>
-    ${e.kind==='gunskin'?window.SkinArt.gunHTML(e.item.img,e.skin,'cellGun'):e.kind==='opskin'?`<span class="cardOpSkin cellOp"><img src="${img(e.item.img)}"><i style="background:linear-gradient(90deg,${e.skin.colors[0]},${e.skin.colors[2]},${e.skin.colors[3]})"></i></span>`:`<img src="${img(e.item.img)}" style="filter:${e.item.filter||'none'}">`}
+    ${e.apple?`<span class="apCellArt">${appleArt(e.item,'apCell')}</span>`:e.kind==='gunskin'?window.SkinArt.gunHTML(e.item.img,e.skin,'cellGun'):e.kind==='opskin'?`<span class="cardOpSkin cellOp"><img src="${img(e.item.img)}"><i style="background:linear-gradient(90deg,${e.skin.colors[0]},${e.skin.colors[2]},${e.skin.colors[3]})"></i></span>`:`<img src="${img(e.item.img)}" style="filter:${e.item.filter||'none'}">`}
     ${e.equipped?'<span class="eqTag">已装备</span>':''}
     ${e.kind==='item'?`<span class="qty">x${e.qty}</span>`:''}</button>`;};
   const w=weapon(),kn=knife(),t=gearStats();
@@ -4102,6 +4423,7 @@ function marketSubOptions(){
  if(marketCat==='mod')return D.mods.map(m=>[m.id,m.name]);
  if(marketCat==='skin')return[['gunskin','枪械皮肤'],['opskin','干员皮肤']];
  if(marketCat==='ammo')return['步枪','冲锋枪','狙击枪','散弹枪'];
+ if(marketCat==='col')return[['apple','✦ Apple 系列'],['col','普通收集品']];
  return[];}
 function marketItems(){
   let items=catalog();
@@ -4128,11 +4450,11 @@ function marketGridHTML(){
      }else if(!e.buyable)btn=`<button class="tradeBtn" disabled>${e.price===0?'初始武器 · 已拥有':'行动限定 · 只回收'}</button>`;
      else if(e.kind!=='item'&&e.owned)btn=`<button class="tradeBtn" disabled>${e.equipped?'已装备':'已拥有 · 在仓库里'}</button>`;
      else btn=`<button class="tradeBtn" data-trade="${e.key}">${e.kind==='gunskin'||e.kind==='opskin'?'兑换':'买入'}${e.reqLv>1?' · Lv.'+e.reqLv:''}</button>`;
-     return `<div class="itemCard" style="border-top:3px solid ${r.color}">
+     return `<div class="itemCard${e.apple?' prismCard':''}" style="border-top:3px solid ${r.color}">
      <button class="favStar ${e.fav?'on':''}" data-fav="${e.key}" aria-label="收藏 ${e.name}">${e.fav?'★':'☆'}</button>
      <b>${e.name}</b><span class="meta" style="color:${r.color}">${r.name} · ${e.sub||e.cat}</span>
-     <span class="meta">${state}${e.kind==='item'?' · 行情 '+(wave>=1?'▲':'▼')+Math.abs(Math.round((wave-1)*100))+'%':''}</span>
-     ${e.kind==='gunskin'?window.SkinArt.gunHTML(e.img,e.skin,'cardGun'):e.kind==='opskin'?`<span class="cardOpSkin"><img src="${img(e.img)}"><i style="background:linear-gradient(90deg,${e.skin.colors[0]},${e.skin.colors[2]},${e.skin.colors[3]})"></i></span>`:`<img src="${img(e.img)}" style="filter:${e.filter||'none'}">`}<span class="price">${marketMode==='buy'&&(e.kind==='gunskin'||e.kind==='opskin')?exchangeText(e):'◉ '+price.toLocaleString()}</span>
+     <span class="meta">${state}${e.kind==='item'?' · 行情 '+(wave>=1?'▲':'▼')+Math.abs(Math.round((wave-1)*100))+'%':''}${e.apple?' · 点图放大展示':''}</span>
+     ${e.apple?`<button class="apCardBtn" data-apple-show="${e.itemId}" aria-label="放大展示 ${e.name}">${appleArt(e,'apCard')}</button>`:e.kind==='gunskin'?window.SkinArt.gunHTML(e.img,e.skin,'cardGun'):e.kind==='opskin'?`<span class="cardOpSkin"><img src="${img(e.img)}"><i style="background:linear-gradient(90deg,${e.skin.colors[0]},${e.skin.colors[2]},${e.skin.colors[3]})"></i></span>`:`<img src="${img(e.img)}" style="filter:${e.filter||'none'}">`}<span class="price">${marketMode==='buy'&&(e.kind==='gunskin'||e.kind==='opskin')?exchangeText(e):'◉ '+price.toLocaleString()}</span>
      ${btn}</div>`;}).join('')}
    ${allItems.length>items.length?`<button class="marketMore" data-act="marketMore">显示更多（${items.length}/${allItems.length}）</button>`:''}
    </div>`;
@@ -4149,7 +4471,7 @@ function market(el){
    <div class="marketMid">
      <div class="searchBox"><span>⌄</span><input id="marketSearch" placeholder="请输入想要查找的商品" value="${marketQuery}"></div>
      <div class="catList">${cats.map(([k,n])=>`<button class="catBtn ${marketCat===k?'sel':''}" data-mcat="${k}">${n}<span class="chev">⌄</span></button>`).join('')}</div>
-     <p class="dim" style="font-size:12.5px;line-height:1.6">全目录同步：枪械26 · 近战刀12 · 装备54 · 配件34 · 皮肤50 · 弹药33 · 收集品50 · 消耗品24 · 钥匙12 · 材料18。仓库 ${usedSlots()}/${capacity()} 格，券 ${S.tickets}，徽 ${S.badges}。</p>
+     <p class="dim" style="font-size:12.5px;line-height:1.6">全目录同步：枪械26 · 近战刀12 · 装备54 · 配件34 · 皮肤50 · 弹药33 · 收集品58（含Apple收藏8，炫彩虹金7级）· 消耗品24 · 钥匙12 · 材料18。Apple在「收集品」分类，点图放大展示。仓库 ${usedSlots()}/${capacity()} 格，券 ${S.tickets}，徽 ${S.badges}。</p>
    </div>
    <div class="marketRight">
      <h3>${catTitle} <small class="dim" style="font-size:13px;letter-spacing:0">${marketMode==='buy'?'买入/兑换 · 全部目录':'出售 · 只显示仓库持有'} · ${marketItems().length} 种</small></h3>
@@ -4206,7 +4528,7 @@ function prep(el){
         <span>撤离读条 <b>${dc.evacSec} 秒</b></span><span>撤离经验 <b>+${Math.round(dc.xpWin*S.parent.xpMul)}</b></span>
       </div>
       <div class="diffCmp">${cmp}</div></div>
-      <button class="ghostbtn prepGuide" data-act="dropGuide">爆率图鉴 · 六档获取途径<small>保底 蓝 ${S.pity.blue}/${D.drops.pityBlue} · 紫 ${S.pity.purple}/${D.drops.pityPurple} · 金 ${S.pity.gold}/${D.drops.pityGold}</small></button>
+      <button class="ghostbtn prepGuide" data-act="dropGuide">爆率图鉴 · 七档获取途径<small>保底 蓝 ${S.pity.blue}/${D.drops.pityBlue} · 紫 ${S.pity.purple}/${D.drops.pityPurple} · 金 ${S.pity.gold}/${D.drops.pityGold}</small></button>
       <p class="prepScrollHint">↑ 上下滑动看全部备战详情</p>
     </div>
     <div class="prepFoot">
@@ -4255,7 +4577,7 @@ function special(el){
    store:lv=>`仓库 ${E.capacities[lv-1]} 格（占用 ${usedSlots()}）`,
    skinShop:lv=>`枪皮金币 -${(lv-1)*5}% · 解锁${lv*2>6?6:lv*2}级皮肤`,
    opTrain:lv=>`干员皮金币 -${(lv-1)*5}% · 解锁${lv*2>6?6:lv*2}级皮肤`,
-   collection:lv=>`收集品回收 +${(lv-1)*8}% · 已集 ${S.collected.length}/50`,
+   collection:lv=>`收集品回收 +${(lv-1)*8}% · 已集 ${S.collected.length}/${COL_TOTAL}`,
    ammoShop:lv=>`制作${lv>=5?'红曜弹':lv>=3?'穿甲弹':'训练弹'} · 制作费 -${(lv-1)*10}%`,
    modShop:lv=>`配件金币 -${(lv-1)*3}% · 34种配件`};
   const desc={
@@ -4263,13 +4585,13 @@ function special(el){
    store:'扩容：'+E.capacities.map((c,i)=>'Lv.'+(i+1)+' '+c+'格').join(' · '),
    skinShop:'30种枪械皮肤兑换：皮肤兑换券+金币，升级解锁高档皮肤并打折。券从BOSS、保险柜、赛季任务、答题里程碑获得。',
    opTrain:'20种干员皮肤兑换：干员徽章+金币，升级解锁高档皮肤并打折。徽章从部门任务、学习连胜、主题首通获得。',
-   collection:'50种收集品图鉴与回收加成，集齐白到红六档。',
+   collection:'58种收集品图鉴与回收加成：白到红六档 + Apple收藏8件炫彩虹金7级，点图放大展示。',
    ammoShop:'按当前枪口径制作弹药（11种口径×3档），升级制作更高档弹药。',
    modShop:'34种配件兼容筛选与折扣，点进改枪台装配。'};
   const actionBtn={
    skinShop:'<button class="upBtn alt" data-act="openSkinShop">兑换枪械皮肤（券 '+S.tickets+'）</button>',
    opTrain:'<button class="upBtn alt" data-act="openOpSkins">兑换干员皮肤（徽 '+S.badges+'）</button>',
-   collection:'<button class="upBtn alt" data-act="gotoCollection">查看收集图鉴 '+S.collected.length+'/50</button>',
+   collection:'<button class="upBtn alt" data-act="gotoCollection">查看收集图鉴 '+S.collected.length+'/'+COL_TOTAL+'</button>',
    ammoShop:'<button class="upBtn alt" data-craft="ammo">制作 '+calName(weapon().caliber)+'弹药</button>',
    modShop:'<button class="upBtn alt" data-go="gunsmith">进入改枪台配件库</button>',
    store:'<button class="upBtn alt" data-go="warehouse">打开仓库 '+usedSlots()+'/'+capacity()+' 格</button>'};
@@ -4301,7 +4623,7 @@ function special(el){
      ${facRow('▦','仓库扩容','Lv.'+S.up.store+' · '+usedSlots()+'/'+capacity()+' 格')}
      ${facRow('◈','皮肤工坊','Lv.'+S.up.skinShop+' · 枪皮 '+S.ownedGunSkins.length+'/30 · 券 '+S.tickets)}
      ${facRow('⬡','干员训练','Lv.'+S.up.opTrain+' · 干员皮 '+S.ownedOpSkins.length+'/20 · 徽 '+S.badges)}
-     ${facRow('★','收藏室','Lv.'+S.up.collection+' · 已集 '+S.collected.length+'/50')}
+     ${facRow('★','收藏室','Lv.'+S.up.collection+' · 已集 '+S.collected.length+'/'+COL_TOTAL)}
      ${facRow('▤','弹药工坊','Lv.'+S.up.ammoShop+' · 当前口径 '+calName(weapon().caliber))}
      ${facRow('✦','配件工坊','Lv.'+S.up.modShop+' · 已有配件 '+S.ownedMods.length+'/34')}
      <button class="biggreen" data-go="prep">开始行动</button>
@@ -4443,7 +4765,7 @@ function econSheet(){
   <div class="rowitem"><div class="grow">搜打撤撤离<small>物资箱约 🪙120、保险箱约 🪙260、敌人战备箱约 🪙100 加随机装备物资，地图难度越高倍率越高；撤离成功全额带回，失败保留一部分</small></div><b>丰厚</b></div>
   <div class="rowitem"><div class="grow">里程碑任务<small>答对 10 题 +${E.taskCoins[0]} · 撤离 1 局 +${E.taskCoins[1]} · 开 3 箱 +${E.taskCoins[2]}，可重复完成</small></div><b>奖励</b></div>
   <div class="rowitem"><div class="grow">交易行卖物资<small>材料、药品、收藏品按当日行情卖出，无手续费；装备回收价为买价 50%</small></div><b>变现</b></div>
-  <div class="rowitem"><div class="grow">装备等级六档<small>${Object.values(D.rarities).map(r=>`<span style="color:${r.color};font-weight:900">${r.name}</span>`).join(' → ')}；颜色越深等级和防护越高，红色6级需任务或高风险区域获取</small></div></div>
+  <div class="rowitem"><div class="grow">等级七档<small>${Object.values(D.rarities).map(r=>`<span style="color:${r.color};font-weight:900">${r.name}</span>`).join(' → ')}；装备到红色6级，炫彩虹金7级是 Apple 收藏系列专属（iPhone Duo、iPad Pro 等 8 件），交易行可买、保险柜/BOSS低概率掉落，点图放大展示</small></div></div>
   <div class="rowitem"><div class="grow">近战刀<small>12把刀六档（白1到红6），独立近战武器槽：仓库、交易行「武器-近战刀」、改枪台「近战刀」都能买和装备，行动掉落也能获得。没子弹时点战斗「挥刀」键近身挥砍，档位越高伤害和范围越大、冷却越短。当前装备：${knife().name}（伤害 ${knife().dmg}）</small></div></div>
   <div class="rowitem"><div class="grow">皮肤兑换<small>枪械皮肤30种：皮肤兑换券（现有 ${S.tickets}）+金币，券从BOSS、保险柜、赛季任务、每答对25题里程碑获得；干员皮肤每人5种：干员徽章（现有 ${S.badges}）+金币，徽章从部门任务、学习10连胜、主题首通获得。特勤处工坊升级解锁高档皮肤并打折</small></div></div>
   <div class="rowitem"><div class="grow">仓库扩容<small>特勤处升级：${E.capacities.map((c,i)=>'Lv.'+(i+1)+' '+c+'格').join(' · ')}</small></div></div>
@@ -4516,6 +4838,7 @@ function bind(root){
   }));
   root.querySelectorAll('[data-mcat]').forEach(b=>b.addEventListener('click',()=>{marketCat=b.dataset.mcat;marketSub='all';marketLimit=48;render();}));
   const bindMarketCards=scope=>{
+    scope.querySelectorAll('[data-apple-show]').forEach(b=>b.addEventListener('click',()=>appleShowcase(b.dataset.appleShow)));
     scope.querySelectorAll('[data-fav]').forEach(b=>b.addEventListener('click',()=>{
       const k=b.dataset.fav;
       if(S.favs.includes(k)){S.favs=S.favs.filter(x=>x!==k);toast('已取消收藏');}
@@ -4527,7 +4850,7 @@ function bind(root){
       if(marketMode==='buy'){
         const price=buyPriceOf(e);
         if(e.kind==='item'){
-          if(!buyCheck(price,1,false))return;
+          if(!buyCheck(price,e.reqLv||1,false))return;
           if(addItem(e.itemId,1)<=0){toast('仓库已满 '+usedSlots()+'/'+capacity()+' 格，先出售物资或去特勤处扩容');return;}
           S.coins-=price;logTrade('买入 '+e.name+' ◉'+price);save();render();
           toast('已买入 '+e.name+'，进仓库格子（'+usedSlots()+'/'+capacity()+'）');return;
@@ -4638,16 +4961,23 @@ function modLibrary(slotId){
   <button class="ghostbtn" data-close>关闭</button>`);
 }
 function collectionSheet(){
-  const byTier=[1,2,3,4,5,6].map(t=>{
+  const byTier=[1,2,3,4,5,6,7].map(t=>{
     const list=D.items.filter(x=>x.cat==='col'&&x.tier===t);
     const got=list.filter(x=>S.collected.includes(x.id)).length;
     const r=rarity(list[0].rarity);
     return `<div class="rowitem"><div class="grow"><span style="color:${r.color};font-weight:900">${r.name}</span> ${got}/${list.length}<small>${list.map(x=>(S.collected.includes(x.id)?'✓ ':'○ ')+x.name).join(' · ')}</small></div></div>`;}).join('');
-  sheet(`<h2>收藏室 · 收集图鉴 ${S.collected.length}/50</h2>
-  <p class="sub">收集品按白1到红6共 50 种。紫色以上行动限定：保险柜、BOSS、高风险区域获取。收藏室 Lv.${facLv('collection')}，收集品回收 +${(facLv('collection')-1)*8}%。</p>
+  const appleGrid=`<div class="apGrid">${appleItems().map(it=>{
+    const got=S.collected.includes(it.id),have=S.bag[it.id]||0;
+    return `<button class="apGridCard${got?' got':''}" data-apple-show="${it.id}">
+      ${appleArt(it,'apGridArt')}<b>${it.name}</b>
+      <span>${got?'已收藏'+(have?' x'+have:''):'未收藏'} · ◉${it.price.toLocaleString()}</span></button>`;}).join('')}</div>`;
+  sheet(`<h2>收藏室 · 收集图鉴 ${S.collected.length}/${COL_TOTAL}</h2>
+  <p class="sub">收集品白1到红6共 50 种 + Apple 收藏 8 件（炫彩虹金7级，高于红色）。紫色以上行动限定：保险柜、BOSS、高风险区域获取；Apple 也可在交易行「收集品-Apple系列」买入。点任意 Apple 物品放大展示。收藏室 Lv.${facLv('collection')}，收集品回收 +${(facLv('collection')-1)*8}%。</p>
+  <div class="setGroup">✦ Apple 收藏系列 · 炫彩虹金 7级</div>${appleGrid}
   ${byTier}<button class="ghostbtn" data-close>关闭</button>`);
 }
 function bindSheet(){
+  document.querySelectorAll('#sheet [data-apple-show]').forEach(b=>b.addEventListener('click',()=>appleShowcase(b.dataset.appleShow)));
   document.querySelectorAll('#sheet [data-close]').forEach(b=>b.addEventListener('click',closeSheet));
   document.querySelectorAll('#sheet [data-gunskin]').forEach(b=>b.addEventListener('click',()=>{
     const id=b.dataset.gunskin;
@@ -4704,6 +5034,109 @@ function touchParent(){ /* 每次操作续期，3 分钟无操作自动锁定 */
         toast('家长自定义已自动锁定');parentPinSheet();}}
   },1000);
 }
+/* ===== 游戏更新：设置里检查新版 -> 下载进度 -> 一键更新重载，存档不丢 =====
+   原理：联网 fetch 最新 sw.js 比对版本号（构建时注入 window.__APP_VERSION__）；
+   有新版时 reg.update() 触发新 SW 预缓存整包，SW 流式下载时 postMessage
+   回报已下载字节，这里显示真实进度；装好后 skipWaiting+controllerchange
+   自动重载进新版。存档在 localStorage，更新缓存不碰存档，重载前再 save 一次。 */
+let updPendingVer=null,updBusy=false;
+function updEls(){return{status:$('#updStatus'),barWrap:$('#updBarWrap'),bar:$('#updBar'),
+  check:$('#btnCheckUpdate'),doBtn:$('#btnDoUpdate')};}
+function updSetStatus(t){const e=updEls();if(e.status)e.status.textContent=t;}
+function updSetProgress(pct,text){
+  const e=updEls();if(!e.barWrap)return;
+  e.barWrap.classList.remove('hidden');
+  e.bar.style.width=Math.max(0,Math.min(100,pct))+'%';
+  if(text)updSetStatus(text);}
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.addEventListener('message',e=>{
+    const d=e.data||{};
+    if(d.type!=='update-progress'||!updBusy)return;
+    const mb=(d.loaded/1048576).toFixed(1);
+    const pct=d.total>0?Math.min(96,d.loaded/d.total*100):Math.min(92,d.loaded/10485760*100);
+    updSetProgress(pct,'正在下载新版… 已下载 '+mb+' MB'+(d.total>0?' / '+(d.total/1048576).toFixed(1)+' MB':''));
+  });}
+async function checkUpdate(){
+  const e=updEls();if(updBusy)return;
+  if(e.doBtn)e.doBtn.classList.add('hidden');
+  if(location.protocol==='file:'){
+    updSetStatus('当前是离线文件打开，没有联网更新通道。联网从桌面图标打开后，可在这里检查更新；存档都在本机，不会丢。');return;}
+  if(!('serviceWorker' in navigator)){
+    updSetStatus('这个浏览器不支持离线缓存更新，请用 Safari 添加到主屏幕后打开再检查。存档不受影响。');return;}
+  if(!navigator.onLine){
+    updSetStatus('现在没网，检查不了更新。联网后再点「检查更新」，存档不受影响。');return;}
+  updBusy=true;if(e.check)e.check.disabled=true;
+  updSetStatus('正在检查更新…');
+  try{
+    const res=await fetch('sw.js?check='+Date.now(),{cache:'no-store'});
+    if(!res.ok)throw new Error('sw '+res.status);
+    const txt=await res.text();
+    const m=txt.match(/VERSION\s*=\s*'([^']+)'/);
+    if(!m)throw new Error('no version');
+    const latest=m[1],cur=window.__APP_VERSION__||'';
+    if(latest===cur){
+      updPendingVer=null;
+      updSetStatus('已是最新版 ✓ 当前版本 '+cur+'，不用更新。');
+    }else{
+      updPendingVer=latest;
+      updSetStatus('发现新版！当前 '+cur+' → 新版 '+latest+'。点「立即更新」下载整包（约10MB），装好自动重启进新版，存档不丢。');
+      if(e.doBtn)e.doBtn.classList.remove('hidden');
+    }
+  }catch(err){
+    updSetStatus('检查失败：可能没网或更新文件还没部署好。联网后重试即可，存档不受影响。');
+  }finally{
+    updBusy=false;const e2=updEls();if(e2.check)e2.check.disabled=false;}
+}
+async function doUpdate(){
+  const e=updEls();if(updBusy)return;
+  if(!navigator.onLine){updSetStatus('现在没网，下载不了新版。联网后再点「立即更新」。');return;}
+  updBusy=true;save(); /* 重载前落盘，存档不丢 */
+  if(e.check)e.check.disabled=true;if(e.doBtn)e.doBtn.disabled=true;
+  updSetProgress(4,'正在下载新版…');
+  let reloaded=false;
+  const reloadOnce=()=>{if(reloaded)return;reloaded=true;
+    updSetProgress(100,'新版已装好，正在重启进新版，存档保留…');
+    save();setTimeout(()=>location.reload(),450);};
+  const onCtrl=()=>reloadOnce();
+  navigator.serviceWorker.addEventListener('controllerchange',onCtrl);
+  try{
+    let reg=await navigator.serviceWorker.getRegistration();
+    if(!reg)reg=await navigator.serviceWorker.register('sw.js',{scope:'./'});
+    const watch=w=>{if(!w)return;
+      w.addEventListener('statechange',()=>{
+        if(w.state==='installed'){
+          updSetProgress(97,'新版下载完成，正在启用…');
+          if(reg.waiting)reg.waiting.postMessage('SKIP_WAITING');
+          else if(!navigator.serviceWorker.controller)reloadOnce();
+        }else if(w.state==='activated')reloadOnce();
+        else if(w.state==='redundant'){
+          updBusy=false;
+          updSetStatus('新版下载失败（可能网络中断），旧版照常能玩。联网后重新点「检查更新」再试。');
+          const e2=updEls();if(e2.check)e2.check.disabled=false;if(e2.doBtn)e2.doBtn.disabled=false;
+        }});};
+    reg.addEventListener('updatefound',()=>watch(reg.installing));
+    if(reg.waiting){watch(reg.waiting);reg.waiting.postMessage('SKIP_WAITING');}
+    await reg.update();
+    if(reg.installing)watch(reg.installing);
+    else if(reg.waiting){watch(reg.waiting);reg.waiting.postMessage('SKIP_WAITING');}
+    else if(updPendingVer&&updPendingVer!==(window.__APP_VERSION__||'')){
+      /* 新 SW 已在后台装好并接管（自动更新），直接重载就是新版 */
+      updSetProgress(100,'新版已在后台下载好，正在重启进新版，存档保留…');
+      setTimeout(reloadOnce,500);
+    }
+    setTimeout(()=>{if(!reloaded&&updBusy){
+      updBusy=false;
+      updSetStatus('下载有点慢，还没装完。可以稍等一会儿再点「检查更新」；旧版照常能玩，存档不受影响。');
+      const e2=updEls();if(e2.check)e2.check.disabled=false;
+      if(e2.doBtn){e2.doBtn.disabled=false;e2.doBtn.classList.remove('hidden');}
+    }},90000);
+  }catch(err){
+    updBusy=false;
+    updSetStatus('更新失败：可能没网。旧版照常能玩，联网后重试，存档不受影响。');
+    const e2=updEls();if(e2.check)e2.check.disabled=false;if(e2.doBtn)e2.doBtn.disabled=false;
+  }
+}
+
 function settingsSheet(){
   const played=Math.floor(S.playDay.seconds/60);
   sheet(`<h2>设置</h2><p class="sub">存档保存在本机浏览器 · 横屏游玩最佳，添加到主屏幕全屏</p>
@@ -4720,6 +5153,11 @@ function settingsSheet(){
   <div class="rowitem"><div class="grow">学习进度<small>已答 ${S.answered} 题 · 答对 ${S.right} 题 · 队员 Lv.${S.level} · 经验 ${S.xp}/${xpNeed(S.level)}</small></div></div>
   <div class="rowitem"><div class="grow">仓库<small>${usedSlots()}/${capacity()} 格 · 特勤处仓库扩容 Lv.${S.up.store}${S.parent.capBonus?' · 家长扩容 +'+S.parent.capBonus+' 格':''}</small></div></div>
   <div class="rowitem"><div class="grow">今日游玩<small>已玩约 ${played} 分钟${S.parent.dailyMinutes?' · 每日上限 '+S.parent.dailyMinutes+' 分钟':' · 未设每日上限'}</small></div></div>
+  <div class="setGroup">游戏更新</div>
+  <div class="rowitem updRow"><div class="grow">检查更新<small id="updStatus">当前版本 ${window.__APP_VERSION__||'离线版'} · 联网点「检查更新」，有新版一键下载重启，存档不丢</small>
+    <div class="bar green hidden" id="updBarWrap" style="margin-top:9px"><i id="updBar" style="width:0%"></i></div></div>
+    <button class="actbtn" id="btnCheckUpdate">检查更新</button>
+    <button class="actbtn hidden" id="btnDoUpdate">立即更新</button></div>
   <div class="setBtns">
     <button class="actbtn" id="btnParentEntry">🔒 家长自定义</button>
     <button class="ghostbtn" data-close>关闭</button>
@@ -4735,6 +5173,9 @@ function settingsSheet(){
   bindRange('#setBtnOpacity','#setBtnOpacityVal','opacity',v=>v+'%');
   $('#btnParentEntry').addEventListener('click',()=>{
     if(parentUnlocked())parentSheet();else parentPinSheet();});
+  const bc=$('#btnCheckUpdate'),bd=$('#btnDoUpdate');
+  if(bc)bc.addEventListener('click',checkUpdate);
+  if(bd)bd.addEventListener('click',doUpdate);
 }
 function parentPinSheet(){
   sheet(`<h2>家长自定义</h2><p class="sub">请输入家长密码解锁。解锁后 3 分钟无操作自动锁定。</p>
@@ -4775,7 +5216,7 @@ function parentSheet(){
   </div>
   <div class="setGroup">倍率与时长</div>
   <div class="setGrid">
-    ${num('pfDropMul','爆率倍率','蓝/紫/金/红掉落机会，1 为默认',P.dropMul,0.1,5,0.1)}
+    ${num('pfDropMul','爆率倍率','蓝/紫/金/红/虹金掉落机会，1 为默认',P.dropMul,0.1,5,0.1)}
     ${num('pfStudyMul','答题奖励倍率','学习训练答对金币',P.studyMul,0.1,5,0.1)}
     ${num('pfCoinMul','金币倍率','全部金币收入',P.coinMul,0.1,5,0.1)}
     ${num('pfXpMul','经验倍率','全部经验收入',P.xpMul,0.1,5,0.1)}
@@ -4932,7 +5373,7 @@ function act(a,btn){
       save();closeSheet();render();toast('干员名字已保存：'+D.operators.map(o=>opNameRaw(o)).join(' · '));});
   }
   if(a==='toggleBones'){showBones=!showBones;render();toast(showBones?'骨骼线已显示：关节枢轴与握枪点':'骨骼线已隐藏');}
-  if(a==='sortWh'){whSortMode=whSortMode==='rarity'?'default':'rarity';render();toast(whSortMode==='rarity'?'已按等级整理仓库（红6在前）':'已恢复默认顺序');}
+  if(a==='sortWh'){whSortMode=whSortMode==='rarity'?'default':'rarity';render();toast(whSortMode==='rarity'?'已按等级整理仓库（虹金7在前）':'已恢复默认顺序');}
   if(a==='sellSel'){
     const entry=invEntries().find(e=>e.key===whSel);
     if(!entry){toast('先点选右侧格子里的物品，再点出售');return;}
@@ -5219,13 +5660,14 @@ function safeWord(diff,cb){
 function dropGuide(){
   const pct=v=>Math.round(v*1000)/10+'%';
   const row=(name,t)=>`<div class="rowitem"><div class="grow">${name}<small>${Object.entries(t).map(([r,v])=>`<span style="color:${rarity(r).color};font-weight:800">${rarity(r).name} ${pct(v)}</span>`).join(' · ')}</small></div></div>`;
-  sheet(`<h2>爆率图鉴 · 六档等级</h2><p class="sub">白1 → 绿2 → 蓝3 → 紫4 → 金5 → 红6，颜色越深等级和防护越高。不肝不白给：一次答对，蓝色及以上机会 ×${D.drops.answerBonus}；保底兜底，撤离失败保留一半物资。掉落包含装备、枪械、近战刀、配件、弹药、收集品、消耗品、钥匙、材料。</p>
+  sheet(`<h2>爆率图鉴 · 七档等级</h2><p class="sub">白1 → 绿2 → 蓝3 → 紫4 → 金5 → 红6 → 炫彩虹金7（Apple收藏专属）。不肝不白给：一次答对，蓝色及以上机会 ×${D.drops.answerBonus}；保底兜底，撤离失败保留一半物资。掉落包含装备、枪械、近战刀、配件、弹药、收集品、消耗品、钥匙、材料。</p>
+  <div class="rowitem prismRow"><div class="grow"><span class="prismText">✦ Apple 收藏系列 · 炫彩虹金7级</span><small>iPhone Duo / iPhone 17 Pro Max / iPad Pro / MacBook Pro / Watch Ultra / AirPods Pro / Vision Pro / AirPods Max 共 8 件。保险柜 2% · BOSS战备箱 6% · 每日高价值物资 3% · 隐藏房间 1% 低概率掉落；交易行「收集品-Apple系列」也可直接买入收藏，点图放大旋转展示。</small></div><button class="actbtn" data-apple-show="apple-duo">看 iPhone Duo</button></div>
   ${row('普通物资箱（答对主题题开箱）',D.drops.crate)}
   ${row('保险柜（拼对英语单词，每位4-5字母）',D.drops.safe)}
   ${row('BOSS 战备箱（每主题末图，保底紫色4级）',D.drops.boss)}
   ${row('今日高价值物资（每日轮换位置）',D.drops.daily)}
   ${row('隐藏房间（答题开启）',D.drops.hidden)}
-  <div class="rowitem"><div class="grow">敌人战备箱<small>按地图难度：难度越高，蓝/紫/金/红机会越高（5★ 紫色约 14%、金色约 4%、红色约 1.5%）</small></div></div>
+  <div class="rowitem"><div class="grow">敌人战备箱<small>按地图难度：难度越高，蓝/紫/金/红机会越高（5★ 紫色约 14%、金色约 4%、红色约 1.5%）；Apple虹金只在保险柜/BOSS/每日物资/隐藏房间出现</small></div></div>
   <div class="rowitem"><div class="grow">保底进度<small>连续 ${D.drops.pityBlue} 次不出<span style="color:${rarity('blue').color};font-weight:800">蓝色3级</span>保底蓝+；连续 ${D.drops.pityPurple} 次不出<span style="color:${rarity('purple').color};font-weight:800">紫色4级</span>保底紫+；连续 ${D.drops.pityGold} 次不出<span style="color:${rarity('gold').color};font-weight:800">金色5级</span>保底金+</small></div><b>蓝 ${S.pity.blue}/${D.drops.pityBlue} · 紫 ${S.pity.purple}/${D.drops.pityPurple} · 金 ${S.pity.gold}/${D.drops.pityGold}</b></div>
   <div class="rowitem"><div class="grow">皮肤兑换<small>枪械皮肤30种用皮肤兑换券+金币（BOSS/保险柜/赛季任务/答题里程碑得券，现有 ${S.tickets}）；干员皮肤每人5种用干员徽章+金币（部门任务/学习连胜/主题首通得徽，现有 ${S.badges}）</small></div></div>
   <button class="ghostbtn" data-close>关闭</button>`);
@@ -5508,13 +5950,33 @@ function drawMinimap(m){
     comp.style.color=m.evacOn?'#c8ffb0':'#ffe1ae';
   }
 }
-/* fit stage + rotate hint */
+/* fit stage + rotate hint
+   iPad 添加到主屏幕全屏时，顶部状态栏（时间/日期/应用名）是系统保留的，
+   会盖住画面最上面一小条。解法：舞台整体按 safe-area-inset 缩小并下移，
+   状态栏落在舞台外的深色条里，游戏顶部 HUD（头像/名字/按钮）完整避开；
+   底部 Home 指示条、左右圆角同理避让。横竖屏都重新计算。 */
+function safeInsets(){
+  const cs=getComputedStyle(document.documentElement);
+  const px=n=>{const v=parseFloat(cs.getPropertyValue(n));return isNaN(v)?0:v;};
+  let top=px('--sat'),bottom=px('--sab'),left=px('--sal'),right=px('--sar');
+  const standalone=!!navigator.standalone||
+    (window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+  /* 个别 iOS 版本全屏时 inset 报 0 但状态栏仍在：主屏幕模式保底预留 */
+  if(standalone){top=Math.max(top,30);bottom=Math.max(bottom,10);}
+  return{top,bottom,left,right,standalone};
+}
 function fit(){
-  const s=Math.min(innerWidth/1180,innerHeight/820);
+  const ins=safeInsets(),wrap=$('#wrap');
+  wrap.style.padding=ins.top+'px '+ins.right+'px '+ins.bottom+'px '+ins.left+'px';
+  const availW=Math.max(200,innerWidth-ins.left-ins.right);
+  const availH=Math.max(200,innerHeight-ins.top-ins.bottom);
+  const s=Math.min(availW/1180,availH/820);
   $('#stage').style.transform=`scale(${s})`;
+  window.__safeInsets=ins;
   $('#rotate').classList.toggle('hidden',innerWidth>=innerHeight||window.__rotateDismissed);
 }
-addEventListener('resize',fit);addEventListener('orientationchange',fit);
+addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,60));
+if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 $('#btnRotateOk').addEventListener('click',()=>{window.__rotateDismissed=true;fit();});
 /* boot */
 (async function(){
@@ -5527,7 +5989,7 @@ $('#btnRotateOk').addEventListener('click',()=>{window.__rotateDismissed=true;fi
   }catch(e){$('#loadText').textContent='题库加载失败，请用本地服务器或部署后打开';}
   applyControls();save();render();requestAnimationFrame(updateSkeletons);
   setTimeout(()=>{$('#loading').style.display='none';},450);
-  window.__h5={get state(){return S;},get questions(){return questions;},get qMeta(){return qMeta;},get page(){return page;},go,quiz,pickQuestion,moduleSheet,wrongQuiz,startMission,safeWord,dropGuide,settingsSheet,parentSheet,diffCfg,applyControls,knife,equipKnife,catalog,
+  window.__h5={get state(){return S;},get questions(){return questions;},get qMeta(){return qMeta;},get page(){return page;},go,quiz,pickQuestion,moduleSheet,wrongQuiz,startMission,safeWord,dropGuide,settingsSheet,parentSheet,diffCfg,applyControls,knife,equipKnife,catalog,appleShowcase,closeAppleShowcase,checkUpdate,doUpdate,fit,safeInsets,
     startTop:()=>startMission(),
     econ:{capacity,usedSlots,invEntries,gainCoins,gainXP,addItem,marketItems}};
 })();
@@ -5537,6 +5999,7 @@ $('#btnRotateOk').addEventListener('click',()=>{window.__rotateDismissed=true;fi
 /* PWA 离线缓存：联网打开一次后整包缓存到设备，断网也能进；
    联网时后台校验新版，下次打开生效，存档不受影响。
    本地文件（file://）或不支持 Service Worker 的环境静默跳过。 */
+window.__APP_VERSION__='d93a625fd6b1'; /* 与 sw.js VERSION 同源，设置页比对更新 */
 (function(){
   if(!('serviceWorker' in navigator)||location.protocol==='file:')return;
   function toast(msg){
